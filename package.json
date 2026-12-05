@@ -7,14 +7,14 @@
   "dependencies": {
     "@fortawesome/fontawesome-free": "^6.7.2",
     "@mdx-js/rollup": "^3.1.1",
-    "@react-router/node": "^8.3.0",
+    "@react-router/node": "^8.5.3",
     "@shikijs/rehype": "^4.3.1",
     "isbot": "^5",
     "lucide-react": "^0.575.0",
     "motion": "^13.1.1",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-    "react-router": ">=8.3.0",
+    "react-router": "^8.5.3",
     "remark-frontmatter": "^5.0.0",
     "remark-mdx-frontmatter": "^6.0.0",
     "shiki": "^4.3.1"
@@ -42,7 +42,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.58.2",
-    "@react-router/dev": "^8.3.0",
+    "@react-router/dev": "^8.5.3",
     "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^25.3.2",
     "tailwindcss": "^4.3.3",
