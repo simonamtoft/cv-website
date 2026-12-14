@@ -13,6 +13,16 @@ const events = [
     description: "A webinar series I organise, host and facilitate for IDA AI on building software with AI coding agents, from everyday workflows and prototyping to autonomous agents, harness engineering, and sandboxing. The series set a new IDA record for participants in a technical webinar.",
     events: [
       {
+        title: "Session 6: Why Your Agent Loops and Software Factories Eventually Fail",
+        originalTitle: "Kod med AI (6): Why your agent loops and software factories eventually fail",
+        date: "2026 Dec",
+        link: "https://ida.dk/arrangementer-og-kurser/arrangementer/kod-med-ai-6-why-your-agent-loops-and-software-factories-eventually-fail-369804",
+        description: "Six ways AI coding agents fail once a codebase outgrows the model's context, and why agent memory built from the code itself, rather than a stronger model, fixes them. With guest speaker Lishuai Jing, co-founder of Memtrace.",
+        metrics: [
+          { icon: "fa-users", value: "255 registered" },
+        ],
+      },
+      {
         title: "Session 5: A Secure Sandbox for Your Coding Agent",
         originalTitle: "Kod med AI (5): Sikker sandkasse til din kodeagent",
         date: "2026 Nov",
