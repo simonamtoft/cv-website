@@ -165,8 +165,9 @@ interactive React components).
 - `routes/article.jsx` renders `<ArticleReadingView>` for `/writing/:slug` and
   exports `meta()` (title/OG from frontmatter, `og:type: article`).
 - `/writing` (`Writing.jsx`) lists discovered essays as an editorial vertical
-  stack (title, dek, "`<series>` - Living doc - Updated `<month year>`") above
-  the "Also published elsewhere" external op-eds.
+  stack (title, dek, "Essay | Last updated `<month year>`"), interleaved
+  newest-first with the external op-eds. Meta lines across the site join their
+  parts with `MetaParts`, which renders a styled pipe separator.
 
 ### Work system (anonymised project showcase)
 

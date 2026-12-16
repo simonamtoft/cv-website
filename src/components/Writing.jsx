@@ -7,29 +7,26 @@ import essays from '../data/articles';
 import { formatDisplayDate, getComparableTime } from '../utils/dateFormatter';
 import useRevealOnScroll from '../utils/useRevealOnScroll';
 import PageNav from './PageNav';
+import MetaParts from './MetaParts';
 
 const toEntries = () => [
   ...essays.map((essay) => ({
     id: essay.slug,
-    kind: 'Essay',
-    icon: 'fa-pen-nib',
     to: `/writing/${essay.slug}`,
     title: essay.frontmatter.title,
     blurb: essay.frontmatter.dek,
     date: essay.frontmatter.lastUpdated,
-    meta: `Last updated ${formatDisplayDate(essay.frontmatter.lastUpdated)}`,
+    meta: ['Essay', `Last updated ${formatDisplayDate(essay.frontmatter.lastUpdated)}`],
   })),
   ...publicationsEvents
     .filter((item) => item.type === 'article')
     .map((item) => ({
       id: item.link,
-      kind: 'Article',
-      icon: 'fa-file-alt',
       href: item.link,
       title: item.title,
       originalTitle: item.originalTitle,
       date: item.date,
-      meta: [formatDisplayDate(item.date), item.venue].filter(Boolean).join(' - '),
+      meta: ['Article', formatDisplayDate(item.date), item.venue],
     })),
 ].sort((a, b) => getComparableTime(b.date) - getComparableTime(a.date));
 
@@ -46,18 +43,12 @@ const Writing = () => {
           {entries.map((entry) => {
             const content = (
               <>
-                <div className="essay-heading">
-                  <h3 className="essay-title">{entry.title}</h3>
-                  <div className="work-type-badge work-type-article">
-                    <i className={`fas ${entry.icon}`}></i>
-                    <span>{entry.kind}</span>
-                  </div>
-                </div>
+                <h3 className="essay-title">{entry.title}</h3>
                 {entry.blurb && <p className="essay-dek">{entry.blurb}</p>}
                 {entry.originalTitle && (
                   <p className="essay-dek essay-original">{entry.originalTitle}</p>
                 )}
-                <p className="essay-meta">{entry.meta}</p>
+                <p className="essay-meta"><MetaParts parts={entry.meta} /></p>
               </>
             );
             return entry.to ? (

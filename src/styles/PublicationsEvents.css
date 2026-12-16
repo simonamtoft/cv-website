@@ -260,7 +260,6 @@
   letter-spacing: 0.5px;
 }
 
-.work-type-article,
 .work-type-conference,
 .work-type-webinar {
   background: transparent;
@@ -272,5 +271,17 @@
 @media (max-width: 768px) {
   .publications-events h2 {
     font-size: var(--font-size-3xl);
+  }
+}
+
+/* Beside the title, the badge squeezes short titles onto two lines. */
+@media (max-width: 560px) {
+  .publications-events .essay-heading {
+    flex-direction: column-reverse;
+    gap: var(--space-xs);
+  }
+
+  .publications-events .essay-heading .work-type-badge {
+    margin-top: 0;
   }
 }
