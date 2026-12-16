@@ -160,6 +160,12 @@
   text-wrap: pretty;
 }
 
+.timeline-content p {
+  margin: 0;
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-muted);
+}
+
 .timeline-item.text-left .timeline-content {
   text-align: left;
 }

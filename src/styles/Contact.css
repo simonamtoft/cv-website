@@ -1,8 +1,5 @@
 .contact {
-  padding-top: var(--space-xl);
-  padding-left: var(--space-md);
-  padding-right: var(--space-md);
-  padding-bottom: var(--space-xl);
+  padding: var(--space-xl) 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -29,6 +26,7 @@
 
 .contact p {
   font-size: var(--font-size-xl);
+  line-height: var(--line-height-relaxed);
   margin: var(--space-xs) 0;
   color: var(--medium-grey);
 }
@@ -128,11 +126,6 @@
 
 /* Responsive design */
 @media (max-width: 768px) {
-  .contact {
-    padding-left: var(--space-md);
-    padding-right: var(--space-md);
-  }
-
   .contact h2 {
     font-size: var(--font-size-3xl);
   }
