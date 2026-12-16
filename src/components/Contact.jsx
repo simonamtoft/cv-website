@@ -65,14 +65,14 @@ const Contact = () => {
   return (
     <>
       <div className="contact" ref={contactRef}>
-        <h2>Let's Talk</h2>
+        <h2>Let’s talk</h2>
         <p className="contact-lead">
-          Working on a data or AI challenge? I'm happy to have a direct conversation about
-          what's feasible, what's not, and where to start.
+          Working on a data or AI challenge? I’m happy to have a direct conversation about
+          what’s feasible, what’s not, and where to start.
         </p>
         <p>
           That could be an AI roadmap, an ML system that needs to reach production, a team
-          adopting coding agents, or a speaker or collaborator for an event. Reach out.
+          adopting coding agents, or a speaker or collaborator for an event.
         </p>
         <div className="contact-info">
           {emails.map(({ label, address }) => (
