@@ -4,6 +4,7 @@ import { formatDisplayDate } from '../../utils/dateFormatter';
 import useTypewriter from '../../utils/useTypewriter';
 import ChapterMinimap from './ChapterMinimap';
 import Sources from './Sources';
+import MetaParts from '../MetaParts';
 import { READING_COMPONENTS, ViewModeProvider } from './Slide';
 import '../../styles/Article.css';
 
@@ -55,7 +56,7 @@ const ArticleReadingView = ({ article }) => {
       </div>
       <header className="article-header">
         <p className="article-kicker">
-          {series} - Last updated {formatDisplayDate(lastUpdated)}
+          <MetaParts parts={[series, `Last updated ${formatDisplayDate(lastUpdated)}`]} />
         </p>
         <h1 className="article-title" aria-label={title}>
           <span aria-hidden="true">

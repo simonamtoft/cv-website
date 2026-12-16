@@ -5,6 +5,7 @@ import eventEntries from '../data/events';
 import { formatDisplayDate, formatDisplayRange, getComparableTime } from '../utils/dateFormatter';
 import useRevealOnScroll from '../utils/useRevealOnScroll';
 import PageNav from './PageNav';
+import MetaParts from './MetaParts';
 import config from '../config';
 
 const typeDetails = {
@@ -17,8 +18,9 @@ const newestFirst = (a, b) => getComparableTime(b.date) - getComparableTime(a.da
 const latestDate = (entry) =>
   entry.events ? [...entry.events].sort(newestFirst)[0].date : entry.date;
 
-const formatMeta = ({ date, venue }) =>
-  [formatDisplayDate(date), venue].filter(Boolean).join(' - ');
+const formatMeta = ({ date, venue }) => (
+  <MetaParts parts={[formatDisplayDate(date), venue]} />
+);
 
 const formatGroupMeta = ({ type, venue, events }) => {
   const dates = events.map((event) => event.date).sort(
@@ -26,7 +28,7 @@ const formatGroupMeta = ({ type, venue, events }) => {
   );
   const noun = typeDetails[type].eventNoun;
   const count = `${events.length} ${noun}${events.length === 1 ? '' : 's'}`;
-  return [venue, count, formatDisplayRange(dates[0], dates.at(-1))].filter(Boolean).join(' - ');
+  return <MetaParts parts={[venue, count, formatDisplayRange(dates[0], dates.at(-1))]} />;
 };
 
 const TypeBadge = ({ type, label }) => (

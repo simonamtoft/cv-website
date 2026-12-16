@@ -6,6 +6,7 @@ import '../styles/Work.css';
 import projects from '../data/work';
 import useRevealOnScroll from '../utils/useRevealOnScroll';
 import PageNav from './PageNav';
+import MetaParts from './MetaParts';
 
 const Work = () => {
   const sectionRef = useRevealOnScroll();
@@ -31,7 +32,7 @@ const Work = () => {
                 className="case-cover"
               />
               <p className="essay-meta">
-                {frontmatter.industry} - {frontmatter.period}
+                <MetaParts parts={[frontmatter.industry, frontmatter.period]} />
               </p>
               <h3 className="essay-title">{frontmatter.title}</h3>
               <p className="essay-dek">{frontmatter.summary}</p>

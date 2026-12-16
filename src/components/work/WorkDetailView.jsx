@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router';
 import '../../styles/Article.css';
 import '../../styles/Work.css';
+import MetaParts from '../MetaParts';
 
 // The project page at /work/:slug. Reuses the article reading layout, so an MDX
 // body can embed a demo component that breaks out of the prose column with
@@ -19,7 +20,7 @@ const WorkDetailView = ({ project }) => {
       </div>
       <header className="article-header">
         <p className="article-kicker">
-          {industry} - {period}
+          <MetaParts parts={[industry, period]} />
         </p>
         <h1 className="article-title">{title}</h1>
         <p className="article-dek is-revealed">{summary}</p>

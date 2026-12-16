@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import ReactDOM from 'react-dom';
 import '../styles/TimelineDetailModal.css';
+import { formatDisplayRange } from '../utils/dateFormatter';
 
 const TimelineDetailModal = ({ isOpen, onClose, item }) => {
   // Close on Escape key and prevent body scroll
@@ -42,7 +43,7 @@ const TimelineDetailModal = ({ isOpen, onClose, item }) => {
           {item.degree && <h2 id="modal-title">{item.degree}</h2>}
           {item.companyName && <h3>{item.companyName}</h3>}
           {item.institution && <h3>{item.institution}</h3>}
-          <p className="modal-dates">{item.start} - {item.end}</p>
+          <p className="modal-dates">{formatDisplayRange(item.start, item.end)}</p>
         </div>
 
         <div className="modal-body">
