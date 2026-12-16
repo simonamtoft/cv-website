@@ -100,14 +100,14 @@ export const formatDisplayDate = (value) => {
  * @returns {string} Formatted date range string
  *
  * @example
- * formatDisplayRange("2023-01", "2025-12") // Returns "Jan 2023 - Dec 2025"
- * formatDisplayRange("2023", "now") // Returns "2023 - Now"
+ * formatDisplayRange("2023-01", "2025-12") // Returns "Jan 2023 – Dec 2025"
+ * formatDisplayRange("2023", "now") // Returns "2023 – Now"
  */
 export const formatDisplayRange = (startValue, endValue) => {
   const startText = formatDisplayDate(startValue);
   const endText = formatDisplayDate(endValue);
   if (!endValue || startText === endText) return startText;
-  return `${startText} - ${endText}`;
+  return `${startText} – ${endText}`;
 };
 
 /**

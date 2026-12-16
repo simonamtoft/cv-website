@@ -22,7 +22,7 @@ const CHANGE_LOOP = {
         { name: 'security-reviewer', condition: 'if security-relevant' },
       ],
     },
-    { title: 'Commit locally', note: "quick-commit on the session's own edits, never pushed" },
+    { title: 'Commit locally', note: "quick-commit on the session’s own edits, never pushed" },
     { title: 'Back to me', note: 'I steer the next turn' },
   ],
   paths: [

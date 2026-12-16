@@ -28,11 +28,11 @@ import './my-agentic-engineering-setup.css';
 
 One idea holds the setup together: a session is disposable. The plan, the decisions, the checks, and what I learn about the harness live in tickets, the repository, and the harness configuration, so the next session starts from them rather than from a transcript. The sections follow one piece of work through that setup: the ticket, the worktree it runs in, the guardrails around the agent, the context it reads, the checks before I see the result, and the slower loop that improves the harness itself.
 
-[Pi](https://pi.dev/) is my only actively developed harness, I run most sessions through [Paseo](https://paseo.sh/), and most of my work runs through [Backlog.md](https://github.com/MrLesk/Backlog.md) tickets. Several pieces started as someone else's skill, post, or configuration that I adapted to how I work. Don't be afraid to engineer your own harness the same way: take skills and patterns you find online, change them until they fit your workflow and preferences, and publish what you build so others can do the same.
+[Pi](https://pi.dev/) is my only actively developed harness, I run most sessions through [Paseo](https://paseo.sh/), and most of my work runs through [Backlog.md](https://github.com/MrLesk/Backlog.md) tickets. Several pieces started as someone else’s skill, post, or configuration that I adapted to how I work. Don’t be afraid to engineer your own harness the same way: take skills and patterns you find online, change them until they fit your workflow and preferences, and publish what you build so others can do the same.
 
 ## Backlog.md tickets as the unit of work
 
-A Backlog.md task is a Markdown file in the repository's `backlog/` folder, so it sits next to the code it describes. I triage and pick the next ready task on its terminal board or in its browser UI. Agents touch tasks only through the `backlog` CLI, never by editing the files, which keeps metadata, dependencies, and history consistent. My instructions point agents to Backlog's own guides for creating, executing, and finalizing tasks, and agents read a guide only when a turn touches tracked work.
+A Backlog.md task is a Markdown file in the repository’s `backlog/` folder, so it sits next to the code it describes. I triage and pick the next ready task on its terminal board or in its browser UI. Agents touch tasks only through the `backlog` CLI, never by editing the files, which keeps metadata, dependencies, and history consistent. My instructions point agents to Backlog’s own guides for creating, executing, and finalizing tasks, and agents read a guide only when a turn touches tracked work.
 
 <Slide title="A ticket outlives the session">
 
@@ -42,7 +42,7 @@ A Backlog.md task is a Markdown file in the repository's `backlog/` folder, so i
 
 I prefer one focused task per session, because the next session starts from the ticket anyway.
 
-Larger efforts become several tasks with dependencies instead of one monolithic plan, and each ticket's plan is no more detailed than its work requires.
+Larger efforts become several tasks with dependencies instead of one monolithic plan, and each ticket’s plan is no more detailed than its work requires.
 
 When work is too uncertain to cut into tickets yet, I sometimes use a Wayfinder map: a parent Backlog task with child investigations that resolve important decisions one at a time. I use it selectively. Once the route is clear, conventional implementation tickets are enough.
 
@@ -50,7 +50,7 @@ Design decisions in a project become Backlog decisions next to its tasks, and lo
 
 ## Isolated execution with worktrees
 
-Independent Backlog tasks can run in separate Git worktrees. Dependent work stays sequential, which the task dependencies make explicit. [Paseo](https://paseo.sh/) creates and cleans up the worktrees, and each session in one loads the same Pi setup as a terminal session. In most of my projects the `backlog/` folder is tracked, so task updates travel with each worktree's branch and merge with the code. Where it is untracked, a setup hook in the project's `paseo.json` links every new worktree to the main checkout's tracker, so all worktrees edit the same backlog. Pi's file tools may read the other worktrees of a repository but not write to them, and on macOS the kernel command profile described below also stops shell commands from writing there. The shared `backlog/` link is the deliberate exception, and only for a command that is just a `backlog` invocation.
+Independent Backlog tasks can run in separate Git worktrees. Dependent work stays sequential, which the task dependencies make explicit. [Paseo](https://paseo.sh/) creates and cleans up the worktrees, and each session in one loads the same Pi setup as a terminal session. In most of my projects the `backlog/` folder is tracked, so task updates travel with each worktree’s branch and merge with the code. Where it is untracked, a setup hook in the project’s `paseo.json` links every new worktree to the main checkout’s tracker, so all worktrees edit the same backlog. Pi’s file tools may read the other worktrees of a repository but not write to them, and on macOS the kernel command profile described below also stops shell commands from writing there. The shared `backlog/` link is the deliberate exception, and only for a command that is just a `backlog` invocation.
 
 <Slide title="Tickets coordinate; worktrees isolate">
 
@@ -64,21 +64,21 @@ The aim is a backlog that stays current and keeps the important reasoning next t
 
 Before acting, the agent answers what it can from the repository and asks me when an open choice would change scope or behaviour.
 
-Pi's sandbox works in layers, because each layer leaves a gap that the next one covers. Pi's tool-call guard checks every call before it runs, but its checks are lexical. On macOS, every shell command the agent runs therefore also executes under a kernel-enforced Seatbelt profile, and its network traffic goes through a proxy that admits an allowlist of hostnames. The same profile covers my own `!` shell commands, which keep open network access, and Paseo-driven and subagent sessions. Pi's own tools stay outside that profile, so when I need a harder boundary I run the whole process in paseo-box, a container on Colima, or in confidential mode against a local model.
+Pi’s sandbox works in layers, because each layer leaves a gap that the next one covers. Pi’s tool-call guard checks every call before it runs, but its checks are lexical. On macOS, every shell command the agent runs therefore also executes under a kernel-enforced Seatbelt profile, and its network traffic goes through a proxy that admits an allowlist of hostnames. The same profile covers my own `!` shell commands, which keep open network access, and Paseo-driven and subagent sessions. Pi’s own tools stay outside that profile, so when I need a harder boundary I run the whole process in paseo-box, a container on Colima, or in confidential mode against a local model.
 
-<Slide title="Each guardrail covers the last one's gap">
+<Slide title="Each guardrail covers the last one’s gap">
 
 <GuardrailLayers />
 
 </Slide>
 
-The agent's web access takes a separate, approval-gated path rather than a gap in that proxy. Sessions started in my research vault or at the harness root get a `web_fetch` tool: I approve each exact URL, and the tool saves the page or PDF into the session workspace and returns its text as untrusted data. A `web_search` tool backed by the Brave Search API can be enabled for the same sessions, again with my approval of each exact query, but it stays off unless an API key is set, because Brave links queries to the key's account. Files I attach in Paseo are copied into the session workspace, so the agent can read them without access to Paseo's upload folder.
+The agent’s web access takes a separate, approval-gated path rather than a gap in that proxy. Sessions started in my research vault or at the harness root get a `web_fetch` tool: I approve each exact URL, and the tool saves the page or PDF into the session workspace and returns its text as untrusted data. A `web_search` tool backed by the Brave Search API can be enabled for the same sessions, again with my approval of each exact query, but it stays off unless an API key is set, because Brave links queries to the key’s account. Files I attach in Paseo are copied into the session workspace, so the agent can read them without access to Paseo’s upload folder.
 
 Some commands are allowed, but not silently. SSH and state-changing Terraform commands are often legitimate, so they ask me rather than fail. Requests that put an email address in a `User-Agent` or `From` header are denied, and a separate guard replaces the values of secret-like environment variables in tool output before it reaches the model. Git hooks also scan for secrets: the pre-commit hook fails if a known secret-token format appears in the staged additions, and a pre-push hook scans the outgoing commits again.
 
 ## Keeping the parent context lean
 
-The parent session's context is where the agent reasons, and everything in it is sent again with every turn. Following the context-engineering principles in [Agentic Engineering](/writing/agentic-engineering), I keep it for decisions and evidence rather than raw reference material. When a session's context grows too large anyway, Pi's `/ctx-monitor` shows what is consuming it and `/skill:handoff` carries the decisions and state into a fresh session.
+The parent session’s context is where the agent reasons, and everything in it is sent again with every turn. Following the context-engineering principles in [Agentic Engineering](/writing/agentic-engineering), I keep it for decisions and evidence rather than raw reference material. When a session’s context grows too large anyway, Pi’s `/ctx-monitor` shows what is consuming it and `/skill:handoff` carries the decisions and state into a fresh session.
 
 Large reference reads are the one thing a hook keeps out of the parent context, when the task is fact extraction rather than direct reasoning. A Pi hook blocks an unbounded read of a regular file above 16 KiB and points the parent to a shared skill. The skill dispatches a read-only `bulk-reader` subagent, pinned to a cheaper model than the parent, with the file paths and question; it returns cited findings, coverage gaps, and uncertainty in at most 600 words.
 
@@ -98,7 +98,7 @@ Most of the cost is carried context. A tool result that stays in context costs s
 
 ## Feedback loops
 
-Two loops run inside each task and keep the agent's work honest before I read the result, which is usually a local commit rather than an uncommitted diff.
+Two loops run inside each task and keep the agent’s work honest before I read the result, which is usually a local commit rather than an uncommitted diff.
 
 <Slide title="Checks run before I read the commit">
 
@@ -106,13 +106,13 @@ Two loops run inside each task and keep the agent's work honest before I read th
 
 </Slide>
 
-Verification runs automatically. Pi's `verify-turn` extension looks for the project's `.agent/verify.sh`, or a `verify` task in a Taskfile, and runs it after any model run that changed project content. Read-only, commit-only, Markdown-only, and edit-then-commit runs skip it, but a change that mixes Markdown and code is still verified. While it works, the agent runs only narrow checks and leaves the full suite to this loop. Because the verifier is repository code the agent can edit, a changed verifier is first read by a separate reviewer agent and runs only if that reviewer clears it. Once a run passes verification with no deferred review pending, or a later run needs no verification (a Markdown-only edit, say), `verify-turn` runs the `quick-commit` skill on the files that the session's own edit and write tools changed. It asks first if the commit plan has warnings and does not offer the same unchanged files a second time. It never commits changes made through shell commands, by subagents, by me, or by other sessions, and it never pushes; `git reset --soft HEAD~<n>` undoes the last n commits.
+Verification runs automatically. Pi’s `verify-turn` extension looks for the project’s `.agent/verify.sh`, or a `verify` task in a Taskfile, and runs it after any model run that changed project content. Read-only, commit-only, Markdown-only, and edit-then-commit runs skip it, but a change that mixes Markdown and code is still verified. While it works, the agent runs only narrow checks and leaves the full suite to this loop. Because the verifier is repository code the agent can edit, a changed verifier is first read by a separate reviewer agent and runs only if that reviewer clears it. Once a run passes verification with no deferred review pending, or a later run needs no verification (a Markdown-only edit, say), `verify-turn` runs the `quick-commit` skill on the files that the session’s own edit and write tools changed. It asks first if the commit plan has warnings and does not offer the same unchanged files a second time. It never commits changes made through shell commands, by subagents, by me, or by other sessions, and it never pushes; `git reset --soft HEAD~<n>` undoes the last n commits.
 
 Review is proportional to risk. A correctness reviewer checks changes to persistence, public APIs, lifecycle behaviour, or anything spanning modules, and a security reviewer joins only for security-relevant changes. Before a security review, the reviewer receives the established guards from earlier security fixes that match the change, recorded in `SECURITY_CONTEXT.md`, so it can check that the change does not weaken them. Each review starts from a stated intent (the requested outcome and its acceptance criteria), not from the diff alone. Reviewers must also say what they covered. The reviewers, like the other subagent roles, are short definitions in `pi/agent/agents/`, each owned by one skill or extension. Their transcripts land in the session workspace, so I can follow a run while it works.
 
 ## Improving the harness
 
-The harness itself improves on a slower cycle with two inputs. The first is self-reporting: when the sandbox, an instruction, a skill, or a tool gets in the way, the agent calls `report_papercut`, which appends the friction to an untracked `PAPERCUTS.md` in the harness checkout from any project's session. I review that file periodically and turn recurring entries into a Backlog task that fixes the harness, a decision-ledger entry that records why not, or a tool reminder that steers agents until the fix lands.
+The harness itself improves on a slower cycle with two inputs. The first is self-reporting: when the sandbox, an instruction, a skill, or a tool gets in the way, the agent calls `report_papercut`, which appends the friction to an untracked `PAPERCUTS.md` in the harness checkout from any project’s session. I review that file periodically and turn recurring entries into a Backlog task that fixes the harness, a decision-ledger entry that records why not, or a tool reminder that steers agents until the fix lands.
 
 <Slide title="Friction becomes a fix, a decision, or a reminder">
 
@@ -120,7 +120,7 @@ The harness itself improves on a slower cycle with two inputs. The first is self
 
 </Slide>
 
-The second input is mine: friction I run into myself, and skills, tools, and patterns I come across on Hacker News, LinkedIn, from colleagues, and in other people's setups. These go through the same review rather than straight into the setup. Spotify's Portal post shaped the bulk-read route, and the `analyze-sessions` query scripts are adapted from another engineer's Pi configuration. Others I turn down, and the ledger records why.
+The second input is mine: friction I run into myself, and skills, tools, and patterns I come across on Hacker News, LinkedIn, from colleagues, and in other people’s setups. These go through the same review rather than straight into the setup. Spotify’s Portal post shaped the bulk-read route, and the `analyze-sessions` query scripts are adapted from another engineer’s Pi configuration. Others I turn down, and the ledger records why.
 
 The decision ledger holds what the code cannot explain: one file per area, where each entry records what was refused, why, and when to revisit it. Agents read the area they touch before proposing a change. This stops them from re-proposing approaches I have already rejected, such as the output-compression rules from Caveman that I turned down after review and measurement.
 
@@ -130,9 +130,9 @@ I added and removed pieces of the harness in response to observed failures like 
 
 ## One setup across harnesses
 
-My coding harness splits into a shared layer and per-harness parts. The shared layer contains user-authored resources any harness can use: `AGENTS.md`, skills, and command-safety and read-routing regression contracts. Pi keeps its own extensions, prompts, and agents. Claude Code's hooks, settings, and agents are still there, but I parked that harness in November 2026. Its files stay linked and their tests still run, but new work goes into Pi only, so Claude Code lacks Pi's newer protections such as kernel command confinement. Credentials, sessions, caches, provider configuration, and generated state remain local.
+My coding harness splits into a shared layer and per-harness parts. The shared layer contains user-authored resources any harness can use: `AGENTS.md`, skills, and command-safety and read-routing regression contracts. Pi keeps its own extensions, prompts, and agents. Claude Code’s hooks, settings, and agents are still there, but I parked that harness in November 2026. Its files stay linked and their tests still run, but new work goes into Pi only, so Claude Code lacks Pi’s newer protections such as kernel command confinement. Credentials, sessions, caches, provider configuration, and generated state remain local.
 
-A link script installs the shared resources without maintaining copies and links Paseo's daemon configuration. Its optional package step installs the Pi packages listed in the version-controlled manifest, currently just `pi-status-footer`. When a commit touches Pi runtime inputs (shared `AGENTS.md` or skills, Pi agents, extensions, prompts, MCP config, or the package manifest), a pre-commit hook starts Pi without a model call to check that every extension, skill, and prompt still loads from the checkout. Local Pi settings record what is installed on a given machine. Keeping the shared layer small means another harness can join later without moving its source of truth.
+A link script installs the shared resources without maintaining copies and links Paseo’s daemon configuration. Its optional package step installs the Pi packages listed in the version-controlled manifest, currently just `pi-status-footer`. When a commit touches Pi runtime inputs (shared `AGENTS.md` or skills, Pi agents, extensions, prompts, MCP config, or the package manifest), a pre-commit hook starts Pi without a model call to check that every extension, skill, and prompt still loads from the checkout. Local Pi settings record what is installed on a given machine. Keeping the shared layer small means another harness can join later without moving its source of truth.
 
 Skills follow the same rule: each answers one question and arrives when a gap shows up. Recent additions include `threat-model`, `check-packages` for registry and advisory lookups before adding a dependency, `ui-design`, `record-decision`, `zoom-out` for reframing an approach before committing to it, and `cleanse` for tidying a repository before handover. Not every experiment earns a place in daily use. `local-models/` holds playgrounds for small local models such as Bonsai and Gemma, and a paid evaluation suite for instruction changes is parked until its results are reliable enough to act on.
 

@@ -17,7 +17,7 @@ const events = [
         originalTitle: "Kod med AI (6): Why your agent loops and software factories eventually fail",
         date: "2026 Dec",
         link: "https://ida.dk/arrangementer-og-kurser/arrangementer/kod-med-ai-6-why-your-agent-loops-and-software-factories-eventually-fail-369804",
-        description: "Six ways AI coding agents fail once a codebase outgrows the model's context, and why agent memory built from the code itself, rather than a stronger model, fixes them. With guest speaker Lishuai Jing, co-founder of Memtrace.",
+        description: "Six ways AI coding agents fail once a codebase outgrows the model’s context, and why agent memory built from the code itself, rather than a stronger model, fixes them. With guest speaker Lishuai Jing, co-founder of Memtrace.",
         metrics: [
           { icon: "fa-users", value: "255 registered" },
         ],
@@ -89,7 +89,7 @@ const events = [
     title: "Driving IT",
     venue: "IDA",
     link: "https://ida.dk/driving-it",
-    description: "IDA's main IT conference, spanning software development, AI, security, UX, and sustainability.",
+    description: "IDA’s main IT conference, spanning software development, AI, security, UX, and sustainability.",
     events: [
       {
         title: "Driving IT 2026",
@@ -147,7 +147,7 @@ const events = [
     date: "2026 Oct",
     link: "https://ida.dk/arrangementer-og-kurser/arrangementer/ida-youth-summit-2026-367866",
     venue: "IDA",
-    description: "Hosted the evening programme of IDA's summit for young volunteers together with Klara Nybo Fischer-Nielsen.",
+    description: "Hosted the evening programme of IDA’s summit for young volunteers together with Klara Nybo Fischer-Nielsen.",
     metrics: [
       { icon: "fa-star", value: "9.0/10" },
       { icon: "fa-users", value: "68 participants" },

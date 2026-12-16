@@ -23,8 +23,8 @@ const publicationsEvents = [
   },
   {
     type: "article",
-    title: "AI's carbon footprint: What do we know, and what are we guessing",
-    originalTitle: "AI's klimaaftryk: Hvad ved vi, og hvad gætter vi os til",
+    title: "AI’s carbon footprint: What do we know, and what are we guessing",
+    originalTitle: "AI’s klimaaftryk: Hvad ved vi, og hvad gætter vi os til",
     date: "2025 Jan",
     link: "https://pro.ing.dk/datatech/holdning/ais-klimaaftryk-hvad-ved-vi-og-hvad-gaetter-vi-os-til",
     venue: "Ingeniøren",

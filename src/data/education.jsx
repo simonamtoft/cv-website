@@ -10,7 +10,7 @@ const education = [
     MSc at the <a href="https://www.dtu.dk/english/" target="_blank" rel="noopener noreferrer">Technical University of Denmark (DTU)</a>,
     specialising in machine learning for computer vision and latent variable models. As an honours student under <a href="https://www.dtu.dk/person/ole-winther?id=10167&entity=profile" target="_blank" rel="noopener noreferrer">Ole Winther</a>,
     I took three research-level courses (30 ECTS), earning top grades (12/A) in all. I worked closely with Giorgio Giannone throughout on probabilistic modelling and deep generative models.
-    My master's thesis developed optimisation techniques to accelerate inference in denoising diffusion probabilistic models for image generation.
+    My master’s thesis developed optimisation techniques to accelerate inference in denoising diffusion probabilistic models for image generation.
     </>,
     start: "2020 Aug",
     end: "2022 Jun",
@@ -19,7 +19,7 @@ const education = [
       {
         number: "E01",
         name: "Inference and Generative Architectures for Shallow and Deep Generative Models",
-        description: "Master's thesis on inference methods and generative architectures for both shallow and deep probabilistic generative models, supervised by Ole Winther"
+        description: "Master’s thesis on inference methods and generative architectures for both shallow and deep probabilistic generative models, supervised by Ole Winther"
       },
       {
         number: "02460",
@@ -106,7 +106,7 @@ const education = [
     degree: "Exchange Semester",
     institution: "University of Maryland, College Park",
     text: <>
-    Exchange semester at the <a href="https://umd.edu/" target="_blank" rel="noopener noreferrer">University of Maryland, College Park</a>, where I took my first machine learning course - the one that pulled me toward AI and data science. I finished the semester with academic honours.
+    Exchange semester at the <a href="https://umd.edu/" target="_blank" rel="noopener noreferrer">University of Maryland, College Park</a>, where I took my first machine learning course – the one that pulled me toward AI and data science. I finished the semester with academic honours.
     </>,
     start: "2019 Sep",
     end: "2019 Dec",
@@ -137,7 +137,7 @@ const education = [
     BSc in Electrical Engineering from the <a href="https://www.dtu.dk/english/" target="_blank" rel="noopener noreferrer">Technical University of Denmark (DTU)</a>.
     The degree gave me a foundation in physics and engineering, and it was where I first learned to program, which I liked straight away.
     I was a teaching assistant in engineering mathematics for a year, which taught me to explain technical concepts clearly.
-    My bachelor's thesis designed and implemented Chora, a web-based instruction set simulator
+    My bachelor’s thesis designed and implemented Chora, a web-based instruction set simulator
     for <a href="https://backend.orbit.dtu.dk/ws/portalfiles/portal/145805464/patmos.pdf" target="_blank" rel="noopener noreferrer">patmos</a>.
     </>,
     start: "2017 Aug",
@@ -172,7 +172,7 @@ const education = [
       {
         number: "10024",
         name: "Physics 1",
-        description: "Foundational mechanics course covering kinematics, forces, Newton's laws, work, energy, and momentum."
+        description: "Foundational mechanics course covering kinematics, forces, Newton’s laws, work, energy, and momentum."
       },
       {
         number: "31015",
@@ -207,7 +207,7 @@ const education = [
       {
         number: "31400",
         name: "Electromagnetism",
-        description: "Fundamental electromagnetics covering electro- and magnetostatics, Maxwell's equations, and plane waves."
+        description: "Fundamental electromagnetics covering electro- and magnetostatics, Maxwell’s equations, and plane waves."
       },
       {
         number: "01005",
@@ -247,7 +247,7 @@ const education = [
       {
         number: "31001",
         name: "Electric Circuits 1",
-        description: "Fundamentals of circuit analysis including Kirchhoff's laws, Thévenin's theorem, transients, and operational amplifiers."
+        description: "Fundamentals of circuit analysis including Kirchhoff’s laws, Thévenin’s theorem, transients, and operational amplifiers."
       },
       {
         number: "31011",

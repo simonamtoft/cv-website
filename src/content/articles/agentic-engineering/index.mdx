@@ -1,6 +1,6 @@
 ---
 title: "Agentic Engineering"
-dek: "When you can't control the model, you can control everything around it - the context you feed it and the harness you run it in. That is agentic engineering."
+dek: "When you can’t control the model, you can control everything around it – the context you feed it and the harness you run it in. That is agentic engineering."
 slug: "agentic-engineering"
 series: "Agentic Engineering"
 lastUpdated: "2026-11-20"
@@ -16,10 +16,10 @@ sources:
     note: "'Agent = Model + Harness'; deriving the primitives from what a raw model cannot do"
   - title: "Earendil - What is a Harness?"
     url: "https://earendil.com/posts/what-is-a-harness/"
-    note: "the four-part baseline - system prompt, tools, agentic loop, and translation layer - and harness ownership as human agency"
+    note: "the four-part baseline – system prompt, tools, agentic loop, and translation layer – and harness ownership as human agency"
   - title: "LangChain - Improving Deep Agents with harness engineering"
     url: "https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering"
-    note: "the Terminal Bench 2.0 climb - a fixed model from 52.8 to 66.5 by changing only the harness"
+    note: "the Terminal Bench 2.0 climb – a fixed model from 52.8 to 66.5 by changing only the harness"
   - title: "HumanLayer - Skill Issue: Harness Engineering for Coding Agents"
     url: "https://www.humanlayer.dev/blog/skill-issue-harness-engineering-for-coding-agents"
     note: "the 'skill issue' reframe; the sub-agent as context firewall; success is silent, failure is verbose"
@@ -31,7 +31,7 @@ sources:
     note: "the OS-level rails threat model; indirect prompt injection and why controls belong beneath the app"
   - title: "Anthropic - Configure the sandboxed Bash tool"
     url: "https://code.claude.com/docs/en/sandboxing#configure-sandboxing"
-    note: "the mechanism: Seatbelt/bubblewrap, writes and network confined by default, reads not - credential denies are opt-in"
+    note: "the mechanism: Seatbelt/bubblewrap, writes and network confined by default, reads not – credential denies are opt-in"
   - title: "Osmani, A. - Agent harness engineering"
     url: "https://addyosmani.com/blog/agent-harness-engineering/"
     note: "synthesis of the harness-engineering threads; Harness-as-a-Service"
@@ -61,7 +61,7 @@ sources:
     note: "the organizational harness: shared infrastructure, plural tools, observable usage, and risk-sensitive review"
   - title: "Irvine, C. - Code reviews are work items now"
     url: "https://caseyirvine.dev/articles/code-reviews-are-work-items-now/"
-    note: "review at a higher altitude - the seams, not the lines; validation evidence as a PR artifact"
+    note: "review at a higher altitude – the seams, not the lines; validation evidence as a PR artifact"
   - title: "Pi - a minimal agent harness"
     url: "https://pi.dev/"
     note: "the build-it-yourself contrast: its core omits MCP, sub-agents, and permission popups; extensions and SYSTEM.md are the control surfaces"
@@ -102,7 +102,7 @@ import './agentic-engineering.css';
     prose stays outside <Slide> - reading-only. Visuals render inline in the
     reading essay; selected ones also appear full-screen on their slides. */}
 
-The usual response when a coding agent disappoints is to wait for a better model. But the model is only one part of the system. LangChain raised a fixed model's Terminal Bench 2.0 score from 52.8 to 66.5 by changing only the harness around it. The weights stayed the same; the environment, tools, and feedback loop changed.
+The usual response when a coding agent disappoints is to wait for a better model. But the model is only one part of the system. LangChain raised a fixed model’s Terminal Bench 2.0 score from 52.8 to 66.5 by changing only the harness around it. The weights stayed the same; the environment, tools, and feedback loop changed.
 
 That matters because agentic code quality cannot be prompted into existence. It has to be engineered through the context the model receives and the machinery that plans, constrains, and verifies its work. Together, I think of those disciplines as agentic engineering.
 
@@ -148,9 +148,9 @@ All of that material competes for space in working memory: system instructions y
 
 </Slide>
 
-In long coding sessions, I find reliability tends to fall as the window fills. The model's own earlier output can be especially costly because errors and stale assumptions remain in view. A larger context window does not remove this problem; it can also give you a larger haystack. Isolation often matters more than raw capacity.
+In long coding sessions, I find reliability tends to fall as the window fills. The model’s own earlier output can be especially costly because errors and stale assumptions remain in view. A larger context window does not remove this problem; it can also give you a larger haystack. Isolation often matters more than raw capacity.
 
-The same distinction has an economic consequence. Broad reference reads are often extraction work, not reasoning work. Spotify's Shunt hooks redirect those reads to a cheaper worker and return only a concise summary; its author reports roughly 90% mean token savings in a Java monorepo. That is a product case study, not a general benchmark, and it trades 10–30 seconds of latency for the saving. More importantly, the summary is a map, not a substitute for direct inspection when you need to edit, debug, or make a consequential decision.
+The same distinction has an economic consequence. Broad reference reads are often extraction work, not reasoning work. Spotify’s Shunt hooks redirect those reads to a cheaper worker and return only a concise summary; its author reports roughly 90% mean token savings in a Java monorepo. That is a product case study, not a general benchmark, and it trades 10–30 seconds of latency for the saving. More importantly, the summary is a map, not a substitute for direct inspection when you need to edit, debug, or make a consequential decision.
 
 <Slide title="Hand off extraction, keep the decision">
 
@@ -188,7 +188,7 @@ How much of that system you control depends on the provider. Claude Code keeps i
 
 So "engineer the harness" does not mean the same thing in every tool. The first consequential choice is the harness itself because that choice determines which other parts you can touch.
 
-That choice is also an agency decision. A neutral, locally owned harness can keep sessions, instructions, tools, and workflows under the user's control while allowing proprietary and open-weight models to be compared or replaced. You may not own the weights, but you can own the interaction layer instead of rebuilding your working method inside each provider's application.
+That choice is also an agency decision. A neutral, locally owned harness can keep sessions, instructions, tools, and workflows under the user’s control while allowing proprietary and open-weight models to be compared or replaced. You may not own the weights, but you can own the interaction layer instead of rebuilding your working method inside each provider’s application.
 
 The distinction matters because some apparent model failures are failures of the system around it.
 
@@ -198,7 +198,7 @@ A raw model invocation is text in, text out, with no persistent state. A filesys
 
 Code execution needs containment and feedback. Put it in a sandbox with test runners, a browser, logs, and screenshots. Add memory and search for knowledge outside its training, and isolated sub-agents for investigations that would otherwise clutter the main context. The filesystem and Git come first; most of the other capabilities depend on them.
 
-<Slide title="Working backwards from what a model can't do">
+<Slide title="Working backwards from what a model can’t do">
 
 <Primitives />
 
@@ -247,9 +247,9 @@ The hard boundary therefore belongs below the application. A sandbox is not advi
 
 The two layers do different jobs. The sandbox controls what the agent *can* do. Application rules flag or constrain intent visible at the tool boundary. Deny rules and pre-tool hooks remain useful for destructive actions whose intent is visible, such as force-pushing or rewriting history.
 
-Read access remains a gap. [Claude Code's sandbox](https://code.claude.com/docs/en/sandboxing#configure-sandboxing) confines writes and network access by default, but sandboxed commands can still read much of the disk unless sensitive paths are denied explicitly. Exceptions are sometimes necessary, but each one is a hole in the boundary. The payoff is a safer fast path: an agent can run with fewer approval interruptions inside a sandbox, but should not run that way on a bare machine.
+Read access remains a gap. [Claude Code’s sandbox](https://code.claude.com/docs/en/sandboxing#configure-sandboxing) confines writes and network access by default, but sandboxed commands can still read much of the disk unless sensitive paths are denied explicitly. Exceptions are sometimes necessary, but each one is a hole in the boundary. The payoff is a safer fast path: an agent can run with fewer approval interruptions inside a sandbox, but should not run that way on a bare machine.
 
-Deletion is the neglected part of harness engineering. As models improve, old scaffolding becomes drag. A constraint that once prevented failure may later obstruct a more capable model. Make this a routine audit instead of waiting until the setup feels unbearable. Claude Code's `/checkup` command looks for this kind of rot: unused skills, slow hooks, and an overgrown `AGENTS.md`. You can also write your own pruning skill.
+Deletion is the neglected part of harness engineering. As models improve, old scaffolding becomes drag. A constraint that once prevented failure may later obstruct a more capable model. Make this a routine audit instead of waiting until the setup feels unbearable. Claude Code’s `/checkup` command looks for this kind of rot: unused skills, slow hooks, and an overgrown `AGENTS.md`. You can also write your own pruning skill.
 
 These principles shape my own setup: durable planning artifacts, isolated worktrees, and a shared layer of instructions, skills, agents, and prompts that is independent of any one harness. I document the concrete workflow separately in [My Agentic Engineering Setup](/writing/my-agentic-engineering-setup).
 
@@ -259,11 +259,11 @@ So far this is a single-player setup: one engineer, one agent, one repository. M
 
 ### The organisational harness
 
-An organisation does not need every team to use the same agent. Zalando's experience across more than 250 teams points to a narrower standard: centralise model access, authentication, protected MCP ingress, reference configurations, and observability. Let teams choose their own tools, and share the skills that prove useful.
+An organisation does not need every team to use the same agent. Zalando’s experience across more than 250 teams points to a narrower standard: centralise model access, authentication, protected MCP ingress, reference configurations, and observability. Let teams choose their own tools, and share the skills that prove useful.
 
 Anthropic is already seeing why the shared layer matters. Claude authored more than 80% of its merged code in May 2026, while merged code volume per engineer reached eight times its 2024 level. Anthropic cautions that lines of code overstate productivity, but human review still became a bottleneck. It now runs an automated Claude reviewer before merge.
 
-Faros found higher throughput alongside more bugs, incidents, churn, and review delay across 22,000 developers. Its data is not directly comparable with Anthropic's. The narrower point is that code volume says little about whether an organisation can review and absorb the work.
+Faros found higher throughput alongside more bugs, incidents, churn, and review delay across 22,000 developers. Its data is not directly comparable with Anthropic’s. The narrower point is that code volume says little about whether an organisation can review and absorb the work.
 
 A larger study traces where the extra code goes. Across more than 500,000 GitHub developers, [Demirer, Musolff, and Yang](https://doi.org/10.3386/w35275) find weekly commits up 30% with autocomplete, 180% once synchronous agents such as Claude Code are added, and 240% with asynchronous agents. The gain shrinks at each step towards shipped software: across all three generations, 240% more commits become roughly 30% more releases.
 
@@ -299,7 +299,7 @@ The broader the possible failure, the wider the check needs to be.
 
 Start close to the change. Tests, linters, and type-checkers catch mechanical errors. Hooks, browsers, logs, and screenshots check how the change behaves in context. Passing checks can stay quiet; failures should return only the evidence needed to act.
 
-Broader questions benefit from a separate evaluator. Anthropic's long-running application experiments split the harness into a planner, generator, and skeptical evaluator. GitHub Copilot's "rubber duck" review similarly uses a model from a different family to diversify the blind spots brought to the review.
+Broader questions benefit from a separate evaluator. Anthropic’s long-running application experiments split the harness into a planner, generator, and skeptical evaluator. GitHub Copilot’s "rubber duck" review similarly uses a model from a different family to diversify the blind spots brought to the review.
 
 <Slide title="Separate the doer from the judge">
 

@@ -19,7 +19,7 @@ const volunteering = [
     start: "2025 Apr",
     end: "Now",
     text: <>
-    Elected as an alternate member of the Board of Representatives at <a href="https://ida.dk/en" target="_blank" rel="noopener noreferrer">IDA</a> - Denmark's largest engineering association.
+    Elected as an alternate member of the Board of Representatives at <a href="https://ida.dk/en" target="_blank" rel="noopener noreferrer">IDA</a> – Denmark’s largest engineering association.
     </>,
     icon: IDA_logo
   }, {

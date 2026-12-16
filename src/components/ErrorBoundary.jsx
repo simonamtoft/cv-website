@@ -37,7 +37,7 @@ class ErrorBoundary extends React.Component {
             Oops! Something went wrong
           </h1>
           <p style={{ color: '#555', fontSize: '1.2rem', marginBottom: '2rem' }}>
-            We're sorry for the inconvenience. Please try refreshing the page.
+            We’re sorry for the inconvenience. Please try refreshing the page.
           </p>
           <button
             onClick={() => window.location.reload()}

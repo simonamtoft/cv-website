@@ -28,7 +28,7 @@ const LAYERS = [
       'Cloud CLI credentials only for commands I approve',
       'Git fetches over SSH but cannot push',
     ],
-    gap: "Pi's own tools and extensions run outside the profile.",
+    gap: "Pi’s own tools and extensions run outside the profile.",
   },
   {
     key: 'box',
@@ -49,7 +49,7 @@ const LAYERS = [
     title: 'Confidential mode',
     covers: 'The whole Pi process, with a local model',
     confines: [
-      "The only network connection is the local model's port",
+      "The only network connection is the local model’s port",
       'No DNS, so no other host is reachable',
       'No cloud model sees the work',
     ],
