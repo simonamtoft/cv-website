@@ -98,6 +98,8 @@
 }
 
 html {
+  /* 16px up to 1440px wide, then grows to 22px so rem-sized layout scales on large displays */
+  font-size: clamp(1rem, 0.446vw + 9.57px, 1.375rem);
   scroll-behavior: smooth;
 }
 
@@ -133,7 +135,7 @@ p, li, blockquote {
 }
 
 .main-content {
-  max-width: 1200px;
+  max-width: 75rem;
   margin: 0 auto;
   padding: 0 var(--space-lg);
 }
@@ -231,7 +233,7 @@ body .contact h2 {
 body .essays-list {
   align-self: flex-start;
   width: 100%;
-  max-width: 880px;
+  max-width: 55rem;
   margin: 0 0 var(--space-2xl);
   gap: 0;
   border-top: 2px solid var(--color-text);

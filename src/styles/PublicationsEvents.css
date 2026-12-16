@@ -28,7 +28,7 @@
 .talks-intro {
   align-self: flex-start;
   width: 100%;
-  max-width: 880px;
+  max-width: 55rem;
   margin: 0 0 var(--space-xl);
   font-size: var(--font-size-lg);
   color: var(--color-text-muted);
